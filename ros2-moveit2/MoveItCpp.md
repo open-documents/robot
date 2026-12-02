@@ -58,7 +58,7 @@ URDF (XML)                                SRDF (XML)
                  moveit::core::RobotModel
    ┌───────────────────────┼──────────────────────────┐
    ▼                       ▼                          ▼
-LinkModel ×17        JointModel ×17              JointModelGroup ×3
+LinkModel            JointModel                   JointModelGroup
 · 1 个 parent joint   · joint_index               · vector<const JointModel*>（引用，不拷贝）
 · 树结构              · first_variable_index      · variable_names_ / variable_index_list_
                       · variable_names_[0|1|3|7]  · active / mimic / fixed 三个桶
