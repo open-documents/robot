@@ -43,7 +43,7 @@ MoveItCpp（门面对象：装配 + 高层 API）
 ### 1.1 整体解析链路
 
 ```
-URDF (XML)                                SRDF (XML)
+    URDF (XML)                                SRDF (XML)
 ┌──────────────────┐                  ┌────────────────────────┐
 │ link / joint     │                  │ group / group_state    │
 │ axis / limit     │                  │ end_effector / ...     │
@@ -60,7 +60,7 @@ URDF (XML)                                SRDF (XML)
    ▼                       ▼                          ▼
 LinkModel            JointModel                   JointModelGroup
 · 1 个 parent joint   · joint_index               · vector<const JointModel*>（引用，不拷贝）
-· 树结构              · first_variable_index      · variable_names_ / variable_index_list_
+                      · first_variable_index       · variable_names_ / variable_index_list_
                       · variable_names_[0|1|3|7]  · active / mimic / fixed 三个桶
                       · variable_bounds_
                       · 其中 1 个是自动补的
