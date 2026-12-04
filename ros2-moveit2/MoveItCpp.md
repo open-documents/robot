@@ -26,11 +26,10 @@ MoveItCpp构造函数中，共做4件事情：
 
 2、执行`loadPlanningSceneMonitor()`：该方法执行下面4项工作：
 
-- 创建`PlanningScene`：以RobotModel为基础，包含机器人当前状态getCurrentState()、世界碰撞几何 getWorld()、机器人自身碰撞检测用的 CollisionRobot / CollisionWorld、允许碰撞矩阵 ACM（SRDF 里的 <disable_collisions>）；
+- 创建`PlanningScene`：构造函数中，1）持有RobotModel对象、2）创建RobotState对象、3）创建World对象、4）创建ACM对象（AllowedCollisionMatrix，根据SRDF中的<disable_collisions>，创建一张 link 对 / link-物体对是否允许碰撞的布尔表，任何碰撞检测先查该表）、创建CollisionRobot / CollisionWorld对象（分别负责机器人自碰撞检测、机器人与世界碰撞检测，由默认 FCL的碰撞检测插件创建）；
 - 执行`providePlanningSceneService()`：提供 get_planning_scene 服务，让 RViz 等外部节点拉取当前场景；
 - 启动四个 monitor：`startStateMonitor()`、`startPublishingPlanningScene()`、`startSceneMonitor()`、`startWorldGeometryMonitor()`；
-
-
+3、构建TF基础设施：1）创建TF变换缓存；2）订阅 /tf、/tf_static，把消息写进缓存；
 3、执行`loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline`；
 4、建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
 
