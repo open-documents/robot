@@ -18,8 +18,20 @@ public:
 
 
 
-MoveItCpp构造函数中，共做2件事情：
-- `loadPlanningSceneMonitor()`：新建 `PlanningSceneMonitor`。它的构造过程会用 `RobotModelLoader` 读 `robot_description` / `robot_description_semantic`，建出 `RobotModel`；
+MoveItCpp构造函数中，共做4件事情：
+
+1、得到RobotModel：在构造函数中，首先创建 RobotModelLoader（除非 Options.robot_model_ 已给），读 robot_description(URDF) / robot_description_semantic(SRDF) / robot_description_kinematics，得到 RobotModel，再将其传递给方法`loadPlanningSceneMonitor()`；
+
+2、执行`loadPlanningSceneMonitor()`：
+
+3、执行`loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline`；
+4、建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
+
+
+
+
+
+- ：新建 `PlanningSceneMonitor`。它的构造过程会用 `RobotModelLoader` 读 `robot_description` / `robot_description_semantic`，建出 `RobotModel`；
 - 启动四个 monitor：`startStateMonitor()`、`startPublishingPlanningScene()`、`startSceneMonitor()`、`startWorldGeometryMonitor()`；
 - `loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline`；
 - 创建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
