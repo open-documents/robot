@@ -1,10 +1,33 @@
 MoveItCpp 是 MoveIt 2 在 C++ 中暴露的门面之一：它把「场景维护 → 算法规划 → 轨迹执行」三层装配起来，对外提供 `getRobotModel()`、`getPlanningSceneMonitor()`、`getPlanningPipelines()`、`plan()`、`execute()` 等高层接口。
 
+# 一、创建实例
+下面是实例化 MoveItCpp 代码：
+
 ```cpp
-moveit_cpp_ = std::make_shared<moveit_cpp::MoveItCpp>(shared_from_this());
+class MyNode : public rclcpp::Node 
+{
+public:
+  void init()
+  {
+    moveit_cpp_ = std::make_shared<moveit_cpp::MoveItCpp>(shared_from_this());
+  }
+}
 ```
 
----
+
+
+
+
+在MoveItCpp构造函数中，共做了4件事情：
+- 
+
+
+| 步骤 | 做什么 |
+| --- | --- |
+| 1 | `loadPlanningSceneMonitor()`：新建 `PlanningSceneMonitor`。它的构造过程会用 `RobotModelLoader` 读 `robot_description` / `robot_description_semantic`，建出 `RobotModel` |
+| 2 | 启动四个 monitor：`startStateMonitor()`、`startPublishingPlanningScene()`、`startSceneMonitor()`、`startWorldGeometryMonitor()` |
+| 3 | `loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline` |
+| 4 | 创建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用 |
 
 ## 0. MoveItCpp 的内部组成
 
