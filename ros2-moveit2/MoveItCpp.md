@@ -22,25 +22,17 @@ MoveItCpp构造函数中，共做4件事情：
 
 1、得到RobotModel：在构造函数中，首先创建 RobotModelLoader（除非 Options.robot_model_ 已给），读 robot_description(URDF) / robot_description_semantic(SRDF) / robot_description_kinematics，得到 RobotModel，再将其传递给方法`loadPlanningSceneMonitor()`；
 
+
+
 2、执行`loadPlanningSceneMonitor()`：该方法执行下面4项工作：
 
 - 创建`PlanningScene`：以RobotModel为基础，包含机器人当前状态getCurrentState()、世界碰撞几何 getWorld()、机器人自身碰撞检测用的 CollisionRobot / CollisionWorld、允许碰撞矩阵 ACM（SRDF 里的 <disable_collisions>）；
 - 执行`providePlanningSceneService()`：提供 get_planning_scene 服务，让 RViz 等外部节点拉取当前场景；
 - 启动四个 monitor：`startStateMonitor()`、`startPublishingPlanningScene()`、`startSceneMonitor()`、`startWorldGeometryMonitor()`；
 
+
 3、执行`loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline`；
 4、建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
-
-
-
-
-
-- ：新建 `PlanningSceneMonitor`。它的构造过程会用 `RobotModelLoader` 读 `robot_description` / `robot_description_semantic`，建出 `RobotModel`；
--
-- `loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline`；
-- 创建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
-
-
 
 ## 0. MoveItCpp 的内部组成
 
