@@ -56,31 +56,20 @@ URDF (robot_description)                             SRDF (robot_description_sem
                                    └─ std::map<std::string, std::map<std::string, double>>
 ```
 
-# 三、禁用碰撞检测（<disable_collisions>）
-在 SRDF 文件中，通过次顶级标签 <disable_collisions> 定义忽略碰撞检测的连杆，会被解析为允许碰撞矩阵（ACM，Allowed Collision Matrix）：
-
-- 相邻连杆：物理上通过关节连接的两个连杆，其几何模型（如网格）在关节处可能存在轻微重叠，需要豁免，来避免一直报错“自碰撞”；
-- 物理上不可能碰撞的连杆：运动范围内不可能碰撞的连杆，如底座和末端执行器，跳过检查可以显著提升规划速度；
-- 特定任务场景：例如夹爪抓住物体时，两者必然接触，需要临时或永久地忽略它们之间的碰撞；
-阿
-## 2、与 ROS2
 
 
+下面是常见的3种使用方式：
 
-也就是说，<group_state> 最终被实例化成 RobotState，挂在对应 JointModelGroup 的 named_states_ 表里。
+1）RViz：MotionPlanning 面板 → Planning → Goal State 下拉框，会列出这些名字。选中后点 Plan 即可。
 
-**使用**
-RViz
-MotionPlanning 面板 → Planning → Goal State 下拉框，会列出这些名字。选中后点 Plan 即可。
-
-C++（MoveIt 2）
+2）C++（MoveIt 2）
 ```c++
 moveit::core::RobotState state(robot_model_);
 state.setToDefaultValues(robot_model_->getJointModelGroup("left_arm"), "left_home");
 // 或者
 const moveit::core::RobotStatePtr named = jmg->getNamedState("left_home");
 ```
-Python（moveit_commander）
+3）Python（moveit_commander）
 ```python
 group = moveit_commander.MoveGroupCommander("left_arm")
 group.set_named_target("left_home")   # 只设目标，不执行
@@ -88,8 +77,22 @@ group.plan()
 group.execute()
 ```
 
+# 三、禁用碰撞检测（<disable_collisions>）
+在 SRDF 文件中，通过次顶级标签 <disable_collisions> 定义忽略碰撞检测的连杆，会被解析为允许碰撞矩阵（ACM，Allowed Collision Matrix）：
 
+- 相邻连杆：物理上通过关节连接的两个连杆，其几何模型（如网格）在关节处可能存在轻微重叠，需要豁免，来避免一直报错“自碰撞”；
+- 物理上不可能碰撞的连杆：运动范围内不可能碰撞的连杆，如底座和末端执行器，跳过检查可以显著提升规划速度；
+- 特定任务场景：例如夹爪抓住物体时，两者必然接触，需要临时或永久地忽略它们之间的碰撞；
 
+语法如下：
+
+```xml
+<disable_collisions link1="base_link" link2="shoulder_link" reason="Adjacent"/>
+```
+其中：
+
+- link1 / link2：指定要豁免碰撞检查的两个连杆名称；
+- reason：说明原因，常见的有 Adjacent（相邻）、Never（永不碰撞）等。虽然规范中此属性可选，但为了可维护性，建议始终填写真实原因；
 
 # 附录
 
