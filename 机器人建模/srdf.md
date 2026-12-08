@@ -1,7 +1,7 @@
 本文介绍机器人领域的 SRDF 文件。SRDF 是对机器人的关节、连杆的语义分组（group/group_state/disable_collisions）。
 
-# 分组（<group>）
-在 SRDF 文件中，通过次顶级标签 <group> 来设定规划组。分组标签 <group> 内部包含 4 类标签，可以任意组合：
+# 一、分组（<group>）
+在 SRDF 文件中，通过次顶级标签 <group> 来设定规划组，从而在规划器规划阶段、碰撞检测阶段等，只考虑组内关节、连杆。分组标签 <group> 内部包含 4 类标签，可以任意组合：
 
 ```xml
 <group name="G">
@@ -13,13 +13,19 @@
 ```
 
 
-# 预设（<group_state> ）
+其中：
+
+- <chain>：指定起点连杆（base_link）和终点连杆（tip_link），链条上所有连杆的父关节都会被自动纳入组内（起点连杆的父关节除外）；
+- <link>：指定连杆，该连杆的父关节会被自动纳入组内；
+- <joint>：指定关节，该关节的子连杆会被自动纳入组内；
+- <group>：引用子组，将另一个已定义好的规划组整体纳入当前组。常用于构建复合组，例如将“左臂”和“右臂”两个组合并成一个“双臂”组；
+
+# 二、预设（<group_state> ）
 在 SRDF 文件中，通过次顶级标签 <group_state> 来为某个规划组设定一个组状态，简单理解为为该组中某些关节预设一个位姿 / 关节配置。
 需要注意的是：
 - 组状态只预设，并不会实际让机器人动；
 - 规划器（OMPL 等）本身不依赖它；它是给人用的便捷入口（默认起点、回 home、测试）；
-- 与 config/initial_positions.yaml 完全是两回事：那个是 ros2_control 假硬件启动时的初始关节值（本仓库里全是 0），group_state 是 MoveIt 语义层的预设。
-## 1、语法
+
 语法如下：
 ```xml
 <group_state name="组状态名" group="组名">
@@ -32,36 +38,36 @@
 - name：组状态名称。必须在该组内唯一；
 - group：组状态所属组。必须是在同一 SRDF 中用 <group> 定义过的组；
 - joint：关节名。必须是 URDF 里存在的、且属于该组的关节；
-- value：r预设值。根据关节类型，evolute/continuous 关节是弧度，prismatic 关节是米；
+- value：预设值。根据关节类型，evolute/continuous 关节是弧度，prismatic 关节是米；
 
 
+SRDF → MoveIt 的加载链路：SRDF和URDF文件会被解析为RobotModel，每个<group>解析为JointModelGroup，每个JointModelGroup维护一个映射属性，key为<group_state>名称，value为映射，进一步将关节名映射为对应预设值。
+
+```
+URDF (robot_description)                             SRDF (robot_description_semantic)
+   link/joint 树                   +          <group> / <group_state> / <disable_collisions>
+        │                                                     │
+        └──────────────────────────┬──────────────────────────┘
+                                   ▼
+                       moveit::core::RobotModel
+                                   │ 
+                                   ▼
+                     moveit::core::JointModelGroup
+                                   └─ std::map<std::string, std::map<std::string, double>>
+```
+
+# 三、禁用碰撞检测（<disable_collisions>）
+在 SRDF 文件中，通过次顶级标签 <disable_collisions> 定义忽略碰撞检测的连杆，会被解析为允许碰撞矩阵（ACM，Allowed Collision Matrix）：
+
+- 相邻连杆：物理上通过关节连接的两个连杆，其几何模型（如网格）在关节处可能存在轻微重叠，需要豁免，来避免一直报错“自碰撞”；
+- 物理上不可能碰撞的连杆：运动范围内不可能碰撞的连杆，如底座和末端执行器，跳过检查可以显著提升规划速度；
+- 特定任务场景：例如夹爪抓住物体时，两者必然接触，需要临时或永久地忽略它们之间的碰撞；
+阿
 ## 2、与 ROS2
-在 ROS2 中，通过 srdfdom 包对其进行解析。结构类似：
-```c++
-struct RobotState {
-  std::string group_;   # 组状态所属组
-  std::string name_;    # 组状态名称
-  struct Joint { std::string name_; double value_; };   # 关节 && 关节预设值
-  std::vector<Joint> joint_values_;                     # 若干关节预设
-};
-```
 
-SRDF → MoveIt 的加载链路
 
-```
-URDF (robot_description)          SRDF (robot_description_semantic)
-   link/joint 树        +          <group> / <group_state> / <disable_collisions>
-        │                                  │
-        └───────────────┬──────────────────┘
-                        ▼
-             moveit::core::RobotModel
-                        │ 为每个 <group_state> 构造一个 RobotStatePtr
-                        ▼
-             moveit::core::JointModelGroup
-                        └─ named_states_: "left_home" → RobotStatePtr
-```
 
-也就是说，<group_state> 最终被实例化成 RobotState，挂在对应 JointModelGroup 的 named_states_ 表里，可通过 JointModelGroup::getNamedState("left_home") 或 getNamedStates() 取到。
+也就是说，<group_state> 最终被实例化成 RobotState，挂在对应 JointModelGroup 的 named_states_ 表里。
 
 **使用**
 RViz

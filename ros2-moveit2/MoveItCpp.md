@@ -20,7 +20,9 @@ public:
 
 MoveItCpp构造函数中，共做4件事情：
 
-1、得到RobotModel：在构造函数中，首先创建 RobotModelLoader（除非 Options.robot_model_ 已给），读 robot_description(URDF) / robot_description_semantic(SRDF) / robot_description_kinematics，得到 RobotModel，再将其传递给方法`loadPlanningSceneMonitor()`；
+1、构造RobotModel：在构造函数中，首先创建 RobotModelLoader（除非 Options.robot_model_ 已给），读 robot_description(URDF) / robot_description_semantic(SRDF) / robot_description_kinematics，得到 RobotModel，再将其传递给方法`loadPlanningSceneMonitor()`；
+
+
 
 
 
@@ -67,7 +69,9 @@ MoveItCpp（门面对象：装配 + 高层 API）
 
 > 注意：`providePlanningSceneService()` **不在**构造函数里，需要自己调（见第 2 节）。
 
----
+
+
+
 
 ## 1. RobotModel
 
