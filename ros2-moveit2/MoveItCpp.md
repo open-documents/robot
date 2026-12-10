@@ -31,12 +31,12 @@ MoveItCpp构造函数中，共做4件事情：
 - 执行`startWorldGeometryMonitor()`：创建 /collision_object、/planning_scene_world 的订阅/回调，更新World；
 - 执行`startPublishingPlanningScene()`
 - 执行`startSceneMonitor()`：订阅/planning_scene，更新整体scene；
-- 构建TF基础设施：1）创建TF变换缓存；2）订阅 /tf、/tf_static，把消息写进缓存；
+- 构建TF基础设施：1）创建TF变换缓存；2）订阅 /tf、/tf_static，把消息写进变换缓存；
 
 
 
-3、执行`loadPlanningPipelines()`：读 `planning_pipelines.pipeline_names` 及各 pipeline 参数，建出 `PlanningPipeline`；
-4、建 `TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
+3、执行`loadPlanningPipelines()`：读`planning_pipelines.pipeline_names`及各 pipeline 参数，建出 `PlanningPipeline`；
+4、创建`TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
 
 ## 0. MoveItCpp 的内部组成
 
