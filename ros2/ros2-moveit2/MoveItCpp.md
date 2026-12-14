@@ -1,12 +1,42 @@
-# MoveItCpp
+hMoveItCpp 是 MoveIt 2 在 C++ 中暴露的门面之一：它把「场景维护 → 算法规划 → 轨迹执行」三层装配起来，对外提供 `getRobotModel()`、`getPlanningSceneMonitor()`、`getPlanningPipelines()`、`plan()`、`execute()` 等高层接口。
 
-MoveItCpp 是 MoveIt 2 在 C++ 中暴露的门面之一：它把「场景维护 → 算法规划 → 轨迹执行」三层装配起来，对外提供 `getRobotModel()`、`getPlanningSceneMonitor()`、`getPlanningPipelines()`、`plan()`、`execute()` 等高层接口。
+# 一、创建实例
+下面是实例化 MoveItCpp 代码：
 
 ```cpp
-moveit_cpp_ = std::make_shared<moveit_cpp::MoveItCpp>(shared_from_this());
+class MyNode : public rclcpp::Node 
+{
+public:
+  void init()
+  {
+    moveit_cpp_ = std::make_shared<moveit_cpp::MoveItCpp>(shared_from_this());
+  }
+}
 ```
 
----
+
+
+
+
+MoveItCpp构造函数中，共做4件事情：
+
+1、构造RobotModel：在构造函数中，首先创建 RobotModelLoader（除非 Options.robot_model_ 已给），读 robot_description(URDF) / robot_description_semantic(SRDF) / robot_description_kinematics，得到 RobotModel，再将其传递给方法`loadPlanningSceneMonitor()`；
+
+
+2、执行`loadPlanningSceneMonitor()`，该方法执行下面4项工作：
+
+- 创建`PlanningScene`：构造函数中，1）持有RobotModel对象、2）创建RobotState对象、3）创建World对象、4）创建ACM对象（AllowedCollisionMatrix，根据SRDF中的<disable_collisions>，创建一张 link 对 / link-物体对是否允许碰撞的布尔表，任何碰撞检测先查该表）、创建CollisionRobot / CollisionWorld对象（分别负责机器人自碰撞检测、机器人与世界碰撞检测，由默认 FCL的碰撞检测插件创建）；
+- 执行`providePlanningSceneService()`：提供名为get_planning_scene的服务，消息类型为moveit_msgs/srv/GetPlanningScene，让 RViz 等外部节点拉取当前场景；
+- 执行`startStateMonitor()`：订阅/joint_states，根据JointState更新RobotState；
+- 执行`startWorldGeometryMonitor()`：创建 /collision_object、/planning_scene_world 的订阅/回调，更新World；
+- 执行`startPublishingPlanningScene()`
+- 执行`startSceneMonitor()`：订阅/planning_scene，更新整体scene；
+- 构建TF基础设施：1）创建TF变换缓存；2）订阅 /tf、/tf_static，把消息写进变换缓存；
+
+
+
+3、执行`loadPlanningPipelines()`：读`planning_pipelines.pipeline_names`及各 pipeline 参数，建出 `PlanningPipeline`；
+4、创建`TrajectoryExecutionManager`：读控制器配置，供 `execute()` 使用
 
 ## 0. MoveItCpp 的内部组成
 
@@ -38,14 +68,16 @@ MoveItCpp（门面对象：装配 + 高层 API）
 
 > 注意：`providePlanningSceneService()` **不在**构造函数里，需要自己调（见第 2 节）。
 
----
+
+
+
 
 ## 1. RobotModel
 
 ### 1.1 整体解析链路
 
 ```
-URDF (XML)                                SRDF (XML)
+    URDF (XML)                                SRDF (XML)
 ┌──────────────────┐                  ┌────────────────────────┐
 │ link / joint     │                  │ group / group_state    │
 │ axis / limit     │                  │ end_effector / ...     │
@@ -60,9 +92,9 @@ URDF (XML)                                SRDF (XML)
                  moveit::core::RobotModel
    ┌───────────────────────┼──────────────────────────┐
    ▼                       ▼                          ▼
-LinkModel ×17        JointModel ×17              JointModelGroup ×3
+LinkModel            JointModel                   JointModelGroup
 · 1 个 parent joint   · joint_index               · vector<const JointModel*>（引用，不拷贝）
-· 树结构              · first_variable_index      · variable_names_ / variable_index_list_
+                      · first_variable_index       · variable_names_ / variable_index_list_
                       · variable_names_[0|1|3|7]  · active / mimic / fixed 三个桶
                       · variable_bounds_
                       · 其中 1 个是自动补的
@@ -140,8 +172,7 @@ MoveItCpp 构造
    - 变量数 > 0 且有 mimic → **mimic**
    - 变量数 = 0 → **fixed**
 
-   注意分类依据是**变量数和 mimic 指针**，不是关节类型本身。
-
+ 注意分类依据是**变量数和 mimic 指针**，不是关节类型本身。
 ### 1.4 RobotModel 内部对象
 
 **LinkModel：描述连杆**
