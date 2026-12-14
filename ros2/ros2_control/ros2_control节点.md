@@ -1,4 +1,12 @@
-本文介绍ROS2生态中
+本文介绍ros_control生态中的内置节点ros_control_node。
+
+
+
+
+
+
+
+# 
 
 # 附录
 ## ros_control_node源码
