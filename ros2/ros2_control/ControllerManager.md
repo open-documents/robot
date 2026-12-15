@@ -9,6 +9,15 @@
 # 一、初始化ResourceManager
 初始化ResourceManager做下面5件事情。
 
+```
+load_and_initialize_components()          // ResourceManager 入口
+  → load_and_initialize_system()          // 或 actuator / sensor
+    → load_hardware()                     // pluginlib 加载插件
+    → initialize_hardware()               // 调用 on_init() 等
+    → import_state_interfaces()           // 注册状态接口
+    → import_command_interfaces()         // 注册命令接口
+```
+
 ## 1、URDF解析
 
 解析URDF中所有<ros2_control>标签，每个标签转换为HardwareInfo结构体。具体而言，每个<ros2_control>标签的name属性作为硬件组件标识，type属性决定组件类别（system、actuator 或 sensor）。标签内部的<hardware><plugin>指定要加载的插件名，<joint>、<sensor>、<gpio> 子标签则定义了该硬件将导出哪些状态接口（state_interface）和命令接口（command_interface）。
