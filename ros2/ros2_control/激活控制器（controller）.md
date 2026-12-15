@@ -2,7 +2,7 @@
 
 
 
-# 、
+# 、啊
 ```
 # /opt/ros/humble/share/controller_manager_msgs/srv/SwitchController.srv
 string[] activate_controllers             # 要激活的控制器名列表
