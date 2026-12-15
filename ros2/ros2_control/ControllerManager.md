@@ -1,42 +1,77 @@
-本文介绍ros_control生态中的内置节点ros_control_node。
+本文介绍ROS Control框架的核心组件ControllerManager。本文从ControllerManager构造函数入手。ControllerManager有2个构造函数重载，本文介绍其中一个构造函数，且走其中定义了robot_description的分支。构造函数主要做3件事情：
+
+- 实例化ResourceManager、Executor、Loader、ChainableLoader；
+- 初始化ResourceManager；
+- 初始化各类Service；
 
 
 
+# 一、初始化ResourceManager
+初始化ResourceManager做下面5件事情。
 
+## 1）URDF解析与硬件信息提取
 
-# ros2_control_node
+解析URDF中所有<ros2_control>标签，每个标签转换为HardwareInfo结构体。具体而言，每个<ros2_control>标签的name属性作为硬件组件标识，type属性决定组件类别（system、actuator 或 sensor）。标签内部的<hardware><plugin>指定要加载的插件名，<joint>、<sensor>、<gpio> 子标签则定义了该硬件将导出哪些状态接口（state_interface）和命令接口（command_interface）。
 
+下面是一个简单例子：
 
+```xml
+<ros2_control name="MyRobotSystem" type="system">
+  <hardware>
+    <plugin>my_robot_hardware/MyRobotSystem</plugin>
+    <param name="can_interface">can0</param>
+  </hardware>
+  <joint name="joint1">
+    <command_interface name="position"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+  <sensor name="imu_sensor">
+    <state_interface name="orientation.x"/>
+    <state_interface name="angular_velocity.z"/>
+  </sensor>
+</ros2_control>
+```
 
-# spawner
-spawner是ROS 2 controller_manager包自带的命令行可执行程序，用来在 launch 启动时向正在运行的controller_manager加载并激活控制器。它内部做的事：
+转换后：
 
-以指定的--controller-manager为服务名，通过controller_manager的load_controller、/configure_controller、/switch_controller 等服务完成加载、配置、激活；
-等待 controller_manager 服务就绪，超时时间由 --controller-manager-timeout 120 指定（避免运动控制节点还没起来就失败）；
-参数名列表里带 --inactive（即代码里的 *inactive），就只加载并配置但不激活，留待之后由 controller_stopper / 其他节点切换；
-完成后进程退出，返回码供 launch 判断成败。
-
-
-
-```c++
-freedrive_mode_controller_spawner = Node(
-    package="controller_manager",
-    executable="spawner",
-    condition=UnlessCondition(use_fake_hardware),
-    arguments=[
-        "freedrive_mode_controller",
-        "--controller-manager",
-        "/controller_manager",
-        "--controller-manager-timeout",
-        "120",
-        *inactive,
-    ],
-)
+```
+HardwareInfo {
+  name: "MyRobotSystem",
+  type: "system",
+  hardware_plugin_name: "my_robot_hardware/MyRobotSystem",
+  hardware_parameters: { "can_interface" -> "can0" },
+  joints: [
+    ComponentInfo {
+      name: "joint1",
+      command_interfaces: [ { name: "position" } ],
+      state_interfaces: [ { name: "position" }, { name: "velocity" } ]
+    }
+  ],
+  sensors: [
+    ComponentInfo {
+      name: "imu_sensor",
+      state_interfaces: [ { name: "orientation.x" }, { name: "angular_velocity.z" } ]
+    }
+  ],
+  gpios: [],
+  original_xml: "<ros2_control ...>...</ros2_control>"
+}
 ```
 
 
 
+## 2） pluginlib 动态加载
 
+根据解析出的插件名，ResourceManager 通过pluginlib从已注册的插件库中创建对应的硬件接口实例。硬件组件本质上是继承自 SystemInterface、ActuatorInterface 或 SensorInterface 的 C++ 类，以 pluginlib 插件形式导出。
+
+3）
+
+ 
+
+
+
+# 附录
 
 
 # 附录
