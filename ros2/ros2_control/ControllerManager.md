@@ -9,14 +9,14 @@
 # 一、初始化ResourceManager
 初始化ResourceManager做下面5件事情。
 
-## 1、URDF解析与硬件信息提取
+## 1、URDF解析
 
 解析URDF中所有<ros2_control>标签，每个标签转换为HardwareInfo结构体。具体而言，每个<ros2_control>标签的name属性作为硬件组件标识，type属性决定组件类别（system、actuator 或 sensor）。标签内部的<hardware><plugin>指定要加载的插件名，<joint>、<sensor>、<gpio> 子标签则定义了该硬件将导出哪些状态接口（state_interface）和命令接口（command_interface）。
 
 下面是一个简单例子：
 
 ```xml
-<ros2_control name="MyRobotSystem" type="system">
+<ros2_control name="MyRobotSystem" type="system" is_async="true">
   <hardware>
     <plugin>my_robot_hardware/MyRobotSystem</plugin>
     <param name="can_interface">can0</param>
@@ -32,6 +32,10 @@
   </sensor>
 </ros2_control>
 ```
+
+其中：
+
+- <ros2_control>标签的is_async属性：定义，通常配合<properties>标签下的异步线程参数（如 thread_priority、affinity、scheduling_policy）；
 
 转换后：
 
@@ -74,37 +78,50 @@ PLUGINLIB_EXPORT_CLASS(
   hardware_interface::SystemInterface    // 基类
 )
 ```
-2）XML 插件描述文件：在包中创建`<my_hardware_interface_package>.xml`，声明库路径与类名：
+2）XML 插件描述文件：在包中创建`<my_hardware_interface_package>.xml`，声明库路径与类名。其中，name 属性即URDF中<plugin>标签引用的插件名，type 必须与PLUGINLIB_EXPORT_CLASS的第一个参数一致。
 
 ```xml
 <library path="my_robot_hardware">
-  <class name="my_robot_hardware/MyRobotSystem"
-         type="my_robot_hardware::MyRobotSystem"
-         base_class_type="hardware_interface::SystemInterface">
+  <class name="my_robot_hardware/MyRobotSystem" 
+         type="my_robot_hardware::MyRobotSystem"                          # 与PLUGINLIB_EXPORT_CLASS的第一个参数一致
+         base_class_type="hardware_interface::SystemInterface">           # 与PLUGINLIB_EXPORT_CLASS的第二个参数一致
     <description>My robot system hardware interface</description>
   </class>
 </library>
 ```
-name 属性即 URDF 中 <plugin> 标签引用的插件名，type 必须与 PLUGINLIB_EXPORT_CLASS 的第一个参数一致。
+3）CMake 导出插件描述：在 CMakeLists.txt 中，将XML文件导出给hardware_interface包，同时需要find_package(pluginlib REQUIRED) 并在 ament_target_dependencies 中加入 pluginlib。
 
-（3）CMake 导出插件描述
-
-在 CMakeLists.txt 中，将 XML 文件导出给 hardware_interface 包：
-
-cmake
+```cmake
 pluginlib_export_plugin_description_file(
   hardware_interface
   my_robot_hardware.xml
 )
-同时需要 find_package(pluginlib REQUIRED) 并在 ament_target_dependencies 中加入 pluginlib。
+```
+
 
 完成上述步骤并编译安装后，ResourceManager 通过 pluginlib::ClassLoader 按 hardware_plugin_name 查找并实例化对应硬件类。
 
 
 
-3）
+## 3、初始化与生命周期钩子
+插件实例化后，框架调用HardwareComponentInterface::init()，内部会执行各插件的on_init()生命周期方法。硬件开发者在此回调中完成参数读取、通信通道建立、缓冲区分配等准备工作。init() 还会根据HardwareInfo中的is_async标志决定是否启动异步处理线程。
 
- 
+1）on_init()方法的形参类型为HardwareComponentInterfaceParams，该结构体包含：
+
+- hardware_info：从 URDF 解析得到的HardwareInfo对象，含名称、类型、关节/传感器接口定义、硬件参数等；
+- executor：`std::weak_ptr<rclcpp::executors::MultiThreadedExecutor>`，指向Controller Manager的执行器。若硬件组件需要创建自己的 ROS 节点（如异步通信），可在此获取并添加节点。需要注意：不应在on_init中使用该executor调用cancel()或阻塞式回调（如 spin()）；
+
+2）on_init()方法的返回值为hardware_interface::CallbackReturn 枚举
+
+- CallbackReturn::SUCCESS：所有必需数据已提供且可解析，初始化成功；
+- CallbackReturn::ERROR：发生错误或数据缺失，初始化失败；
+
+
+
+## 4、接口导出与注册
+on_init() 完成后，硬件组件导出的状态接口和命令接口被注册到 ResourceManager 的内部映射表中。此时接口处于“存在但不可用”状态，需等待组件进入configure状态后才变为可用。
+
+
 
 
 
