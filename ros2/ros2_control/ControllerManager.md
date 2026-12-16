@@ -13,7 +13,7 @@
 load_urdf(urdf, validate_interfaces, load_and_initialize_components)
   → parse_control_resources_from_urdf(urdf)     // 1. 解析 URDF 得到 HardwareInfo 列表
   → load_and_initialize_components(...)         // 2. 遍历各 HardwareInfo，按类型分发
-    → load_and_initialize_system()              // 或 actuator / sensor
+    → load_and_initialize_system()              // 类型为system的分发方法，或 actuator / sensor
       → load_hardware()                         // pluginlib 加载插件
       → initialize_hardware()                   // 调用 on_init() 等
       → import_state_interfaces()               // 注册状态接口
@@ -80,7 +80,7 @@ HardwareInfo {
 
 将各个<ros_control>标签解析为若干对应的HardwareInfo后，根据硬件类型，进入到不同的初始化过程，本文以System类型进行介绍。
 
-## 2、pluginlib 动态加载
+### 2.1 pluginlib 动态加载
 
 根据解析出的插件名，ResourceManager 通过pluginlib从已注册的插件库中创建对应的硬件接口实例。硬件组件本质上是继承自 SystemInterface、ActuatorInterface 或 SensorInterface 的 C++ 类，以 pluginlib 插件形式导出。硬件组件通过pluginlib以共享库形式动态加载，注册涉及三个环节：
 
@@ -118,10 +118,10 @@ pluginlib_export_plugin_description_file(
 
 
 
-## 3、初始化与生命周期钩子
+### 2.2 调用 on_init() 初始化
 插件实例化后，框架调用HardwareComponentInterface::init()，内部会执行各插件的on_init()生命周期方法。硬件开发者在此回调中完成参数读取、通信通道建立、缓冲区分配等准备工作。init() 还会根据HardwareInfo中的is_async标志决定是否启动异步处理线程。
 
-1）on_init()方法的形参类型为HardwareComponentInterfaceParams，该结构体包含：
+1）on_init()方法的形参类型为HardwareInfo，最新版本为ComponentInterfaceParams，该结构体包含：
 
 - hardware_info：从 URDF 解析得到的HardwareInfo对象，含名称、类型、关节/传感器接口定义、硬件参数等；
 - executor：`std::weak_ptr<rclcpp::executors::MultiThreadedExecutor>`，指向Controller Manager的执行器。若硬件组件需要创建自己的 ROS 节点（如异步通信），可在此获取并添加节点。需要注意：不应在on_init中使用该executor调用cancel()或阻塞式回调（如 spin()）；
@@ -133,12 +133,29 @@ pluginlib_export_plugin_description_file(
 
 
 
-## 4、接口导出与注册
-on_init()完成后，会进一步调用两个函数，两个函数中调用硬件组件导出的状态接口和命令接口被注册到 ResourceManager 的内部映射表中。此时接口处于“存在但不可用”状态，需等待组件进入configure状态后才变为可用。
+### 2.3 接口导入与注册
+在initialize_hardware()内部调用完on_init()完成后，会进一步调用两个导入函数：
+
+- System：import_state_interfaces() + import_command_interfaces()
+- Actuator：import_state_interfaces() + import_command_interfaces()
+- Sensor：仅 import_state_interfaces()
+
+导入函数内部会分别调用硬件的export_state_interfaces()和export_command_interfaces() 方法，并将方法返回的接口对象插入ResourceStorage的内部映射表（state_interface_map_ / command_interface_map_）。
 
 
 
+### 2.4 接口校验
+若 validate_interfaces=true（默认），会调用validate_storage(hardware_info) 检查URDF声明的接口是否与实际导出的接口一致，不一致则抛出异常。
 
+
+
+on_init() 完成后，硬件处于 UNCONFIGURED 状态。
+
+| 状态 | 触发方法 | 接口可用性 |
+| --- | --- | --- |
+| **UNCONFIGURED** | `on_init` | 通信未启动，无接口可用 |
+| **INACTIVE** | `on_configure` | 状态接口可读；命令接口（System/Actuator）尚不可用 |
+| **ACTIVE** | `on_activate` | 状态可读，命令接口可用，命令发送到硬件 |
 
 # 附录
 
