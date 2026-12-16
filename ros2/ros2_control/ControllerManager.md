@@ -183,6 +183,12 @@ load_urdf() 返回后，get_components_status()获取所有组件的当前状态
 - 3.1、除上述未指定的剩余插件：调用resource_manager_->set_component_state(xx, ACTIVE)，内部先执行configure_hardware（触发on_configure())，再执行activate_hardware（触发 on_activate(）)，直接进入 ACTIVE；
 - 3.2、activate_components_on_start（已废弃）：同上。需要注意的是，如果该项指定了，则只有该项指定的组件走该流程，而非剩余组件；
 
+下面是调用方法及组件状态转换图示：
+
+![图片](../../.assets/image-20261216-104411-aa2cf6e8.png) 
+
+
+
 
 
 # 二、初始化Service
