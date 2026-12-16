@@ -128,7 +128,7 @@ pluginlib_export_plugin_description_file(
 
 
 ## 4、接口导出与注册
-on_init() 完成后，硬件组件导出的状态接口和命令接口被注册到 ResourceManager 的内部映射表中。此时接口处于“存在但不可用”状态，需等待组件进入configure状态后才变为可用。
+on_init()完成后，会进一步调用硬件组件导出的状态接口和命令接口被注册到 ResourceManager 的内部映射表中。此时接口处于“存在但不可用”状态，需等待组件进入configure状态后才变为可用。
 
 
 
