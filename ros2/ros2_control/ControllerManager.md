@@ -8,22 +8,35 @@
 
 # 一、初始化ResourceManager
 
+完整的调用链如下：
 
+```
+ControllerManager::init_resource_manager()
+  → resource_manager_->load_urdf(robot_description)
+    → parse_control_resources_from_urdf(urdf)     // 1. 解析 URDF 得到 HardwareInfo 列表
+    → load_and_initialize_components(...)         // 2. 遍历各 HardwareInfo，按类型分发
+      → load_and_initialize_system()              // 类型为system的分发方法，或 actuator / sensor
+        → load_hardware()                         // pluginlib 加载插件
+        → initialize_hardware()                   // 调用 on_init() 等
+        → import_state_interfaces()               // 注册状态接口
+        → import_command_interfaces()             // 注册命令接口
+
+  → get_components_status()            // 获取所有组件当前状态
+  → set_components_to_state("hardware_components_initial_state.unconfigured", UNCONFIGURED)
+  → set_components_to_state("hardware_components_initial_state.inactive", INACTIVE)
+      → resource_manager_->set_component_state(component, INACTIVE)
+        → configure_hardware()
+          → hardware.configure()       // on_configure() → INACTIVE
+  → 其余组件默认激活
+      → resource_manager_->set_component_state(component, ACTIVE)
+        → configure_hardware()         // on_configure()（如尚未配置）
+        → activate_hardware()
+          → hardware.activate()        // on_activate() → ACTIVE
+```
 
 ## 1、load_urdf()阶段
 
-初始化ResourceManager做下面5件事情。
-
-```
-load_urdf(urdf, validate_interfaces, load_and_initialize_components)
-  → parse_control_resources_from_urdf(urdf)     // 1. 解析 URDF 得到 HardwareInfo 列表
-  → load_and_initialize_components(...)         // 2. 遍历各 HardwareInfo，按类型分发
-    → load_and_initialize_system()              // 类型为system的分发方法，或 actuator / sensor
-      → load_hardware()                         // pluginlib 加载插件
-      → initialize_hardware()                   // 调用 on_init() 等
-      → import_state_interfaces()               // 注册状态接口
-      → import_command_interfaces()             // 注册命令接口
-```
+load_urdf()阶段完成5件事情：
 
 ### 1）URDF解析
 
@@ -81,11 +94,11 @@ HardwareInfo {
 
 
 
-### 2、按类型分发初始化过程
+### 2）按类型分发初始化过程
 
 将各个<ros_control>标签解析为若干对应的HardwareInfo后，根据硬件类型，进入到不同的初始化过程，本文以System类型进行介绍。
 
-### 2.1 pluginlib 动态加载
+#### 2.1 pluginlib 动态加载
 
 根据解析出的插件名，ResourceManager 通过pluginlib从已注册的插件库中创建对应的硬件接口实例。硬件组件本质上是继承自 SystemInterface、ActuatorInterface 或 SensorInterface 的 C++ 类，以 pluginlib 插件形式导出。硬件组件通过pluginlib以共享库形式动态加载，注册涉及三个环节：
 
@@ -123,7 +136,7 @@ pluginlib_export_plugin_description_file(
 
 
 
-### 2.2 调用 on_init() 初始化
+#### 2.2 调用 on_init() 初始化
 插件实例化后，框架调用HardwareComponentInterface::init()，内部会执行各插件的on_init()生命周期方法。硬件开发者在此回调中完成参数读取、通信通道建立、缓冲区分配等准备工作。init() 还会根据HardwareInfo中的is_async标志决定是否启动异步处理线程。
 
 1）on_init()方法的形参类型为HardwareInfo，最新版本为ComponentInterfaceParams，该结构体包含：
@@ -146,7 +159,7 @@ on_init() 完成后，硬件处于 UNCONFIGURED 状态。这意味着接口对�
 | **INACTIVE** | `on_configure` | 状态接口可读；命令接口（System/Actuator）尚不可用 |
 | **ACTIVE** | `on_activate` | 状态可读，命令接口可用，命令发送到硬件 |
 
-### 2.3 接口导入与注册
+#### 2.3 接口导入与注册
 在initialize_hardware()内部调用完on_init()完成后，会进一步调用两个导入函数：
 
 - System：import_state_interfaces() + import_command_interfaces()
@@ -157,9 +170,19 @@ on_init() 完成后，硬件处于 UNCONFIGURED 状态。这意味着接口对�
 
 
 
-### 2.4 接口校验
+#### 2.4 接口校验
 若 validate_interfaces=true（默认），会调用validate_storage(hardware_info) 检查URDF声明的接口是否与实际导出的接口一致，不一致则抛出异常。
 
+
+## 2、状态转换阶段
+load_urdf() 返回后，get_components_status()获取所有组件的当前状态，然后依次处理三类节点参数，使用resource_manager_->set_component_state()对每类参数中的每个插件进行处理：
+
+- hardware_components_initial_state.unconfigured：保持在 UNCONFIGURED，不调用 configure()；
+- hardware_components_initial_state.inactive：调用resource_manager_->set_component_state(xx, INACTIVE)，内部触发 on_configure()，硬件进入 INACTIVE。另外，已废弃的 configure_components_on_start在输出警告后，也会执行同样的流程；
+- ：默认全部执行 set_component_state(component, ACTIVE)，内部先 on_configure() 再 on_activate()，直接进入 ACTIVE。
+（若使用了已废弃的 activate_components_on_start，则仅激活该列表中的组件，其余保持当前状态。）
+
+# 二、初始化Service
 
 
 # 附录
