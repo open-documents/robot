@@ -7,6 +7,11 @@
 
 
 # 一、初始化ResourceManager
+
+
+
+## 1、load_urdf()阶段
+
 初始化ResourceManager做下面5件事情。
 
 ```
@@ -20,7 +25,7 @@ load_urdf(urdf, validate_interfaces, load_and_initialize_components)
       → import_command_interfaces()             // 注册命令接口
 ```
 
-## 1、URDF解析
+### 1）URDF解析
 
 解析URDF中所有<ros2_control>标签，每个标签转换为HardwareInfo结构体。具体而言，每个<ros2_control>标签的name属性作为硬件组件标识，type属性决定组件类别（system、actuator 或 sensor）。标签内部的<hardware><plugin>指定要加载的插件名，<joint>、<sensor>、<gpio> 子标签则定义了该硬件将导出哪些状态接口（state_interface）和命令接口（command_interface）。
 
@@ -76,7 +81,7 @@ HardwareInfo {
 
 
 
-## 2、按类型分发初始化过程
+### 2、按类型分发初始化过程
 
 将各个<ros_control>标签解析为若干对应的HardwareInfo后，根据硬件类型，进入到不同的初始化过程，本文以System类型进行介绍。
 
@@ -131,7 +136,15 @@ pluginlib_export_plugin_description_file(
 - CallbackReturn::SUCCESS：所有必需数据已提供且可解析，初始化成功；
 - CallbackReturn::ERROR：发生错误或数据缺失，初始化失败；
 
+on_init() 完成后，硬件处于 UNCONFIGURED 状态。这意味着接口对象虽已存在于内部存储中，但尚未加入“可用列表”，控制器无法 claim。接口变为可用发生在后续状态转换如下：
 
+
+
+| 状态 | 触发方法 | 接口可用性 |
+| --- | --- | --- |
+| **UNCONFIGURED** | `on_init` | 通信未启动，无接口可用 |
+| **INACTIVE** | `on_configure` | 状态接口可读；命令接口（System/Actuator）尚不可用 |
+| **ACTIVE** | `on_activate` | 状态可读，命令接口可用，命令发送到硬件 |
 
 ### 2.3 接口导入与注册
 在initialize_hardware()内部调用完on_init()完成后，会进一步调用两个导入函数：
@@ -140,24 +153,13 @@ pluginlib_export_plugin_description_file(
 - Actuator：import_state_interfaces() + import_command_interfaces()
 - Sensor：仅 import_state_interfaces()
 
-导入函数内部会分别调用硬件的export_state_interfaces()和export_command_interfaces() 方法，并将方法返回的接口对象插入ResourceStorage的内部映射表（state_interface_map_ / command_interface_map_）。
+两个导入函数内部会分别调用硬件的export_state_interfaces()和export_command_interfaces() 方法，并将方法返回的接口对象插入ResourceStorage的内部映射表（state_interface_map_ / command_interface_map_）。
 
 
 
 ### 2.4 接口校验
 若 validate_interfaces=true（默认），会调用validate_storage(hardware_info) 检查URDF声明的接口是否与实际导出的接口一致，不一致则抛出异常。
 
-
-
-on_init() 完成后，硬件处于 UNCONFIGURED 状态。
-
-| 状态 | 触发方法 | 接口可用性 |
-| --- | --- | --- |
-| **UNCONFIGURED** | `on_init` | 通信未启动，无接口可用 |
-| **INACTIVE** | `on_configure` | 状态接口可读；命令接口（System/Actuator）尚不可用 |
-| **ACTIVE** | `on_activate` | 状态可读，命令接口可用，命令发送到硬件 |
-
-# 附录
 
 
 # 附录
