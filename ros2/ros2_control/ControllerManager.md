@@ -190,9 +190,11 @@ load_urdf() 返回后，get_components_status()获取所有组件的当前状态
 ### 2.1 configure_hardware()
 configure_hardware()内部做下面件事情：
 
-- 触发硬件类的on_configure()方法：调用包装类的configure()方法，内部调用硬件的on_configure()；
+- 触发硬件类的on_configure()方法：调用包装类的configure()方法，内部调用硬件的on_configure()，硬件状态从UNCONFIGURED变为INACTIVE；
 - 将状态接口加入可用列表：如果配置成功，则通过硬件名称从state_interface_map_找到硬件导出的所有状态接口，检查重复后，将状态接口加入到可用列表available_state_interfaces_中；
-- 将命令接口加入可用列表：如果配置成功，则通过硬件名称从state_interface_map_找到硬件导出的所有状态接口，检查重复后，将状态接口加入到可用列表available_state_interfaces_中；
+- 将命令接口加入可用列表：如果配置成功，则通过硬件名称从command_interface_map_找到硬件导出的所有状态接口，检查重复后，将状态接口加入到可用列表command_interface_map_中；
+
+
 
 
 
