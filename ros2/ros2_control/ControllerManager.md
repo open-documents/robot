@@ -10,12 +10,14 @@
 初始化ResourceManager做下面5件事情。
 
 ```
-load_and_initialize_components()          // ResourceManager 入口
-  → load_and_initialize_system()          // 或 actuator / sensor
-    → load_hardware()                     // pluginlib 加载插件
-    → initialize_hardware()               // 调用 on_init() 等
-    → import_state_interfaces()           // 注册状态接口
-    → import_command_interfaces()         // 注册命令接口
+load_urdf(urdf, validate_interfaces, load_and_initialize_components)
+  → parse_control_resources_from_urdf(urdf)     // 1. 解析 URDF 得到 HardwareInfo 列表
+  → load_and_initialize_components(...)         // 2. 遍历各 HardwareInfo，按类型分发
+    → load_and_initialize_system()              // 或 actuator / sensor
+      → load_hardware()                         // pluginlib 加载插件
+      → initialize_hardware()                   // 调用 on_init() 等
+      → import_state_interfaces()               // 注册状态接口
+      → import_command_interfaces()             // 注册命令接口
 ```
 
 ## 1、URDF解析
@@ -74,6 +76,10 @@ HardwareInfo {
 
 
 
+## 2、按类型分发初始化过程
+
+将各个<ros_control>标签解析为若干对应的HardwareInfo后，根据硬件类型，进入到不同的初始化过程，本文以System类型进行介绍。
+
 ## 2、pluginlib 动态加载
 
 根据解析出的插件名，ResourceManager 通过pluginlib从已注册的插件库中创建对应的硬件接口实例。硬件组件本质上是继承自 SystemInterface、ActuatorInterface 或 SensorInterface 的 C++ 类，以 pluginlib 插件形式导出。硬件组件通过pluginlib以共享库形式动态加载，注册涉及三个环节：
@@ -128,7 +134,7 @@ pluginlib_export_plugin_description_file(
 
 
 ## 4、接口导出与注册
-on_init()完成后，会进一步调用硬件组件导出的状态接口和命令接口被注册到 ResourceManager 的内部映射表中。此时接口处于“存在但不可用”状态，需等待组件进入configure状态后才变为可用。
+on_init()完成后，会进一步调用两个函数，两个函数中调用硬件组件导出的状态接口和命令接口被注册到 ResourceManager 的内部映射表中。此时接口处于“存在但不可用”状态，需等待组件进入configure状态后才变为可用。
 
 
 
