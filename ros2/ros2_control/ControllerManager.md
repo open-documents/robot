@@ -177,10 +177,13 @@ on_init() 完成后，硬件处于 UNCONFIGURED 状态。这意味着接口对�
 ## 2、状态转换阶段
 load_urdf() 返回后，get_components_status()获取所有组件的当前状态，然后依次处理三类节点参数，使用resource_manager_->set_component_state()对每类参数中的每个插件进行处理：
 
-- hardware_components_initial_state.unconfigured：保持在 UNCONFIGURED，不调用 configure()；
-- hardware_components_initial_state.inactive：调用resource_manager_->set_component_state(xx, INACTIVE)，内部触发 on_configure()，硬件进入 INACTIVE。另外，已废弃的 configure_components_on_start在输出警告后，也会执行同样的流程；
-- ：默认全部执行 set_component_state(component, ACTIVE)，内部先 on_configure() 再 on_activate()，直接进入 ACTIVE。
-（若使用了已废弃的 activate_components_on_start，则仅激活该列表中的组件，其余保持当前状态。）
+- 1、hardware_components_initial_state.unconfigured：保持在 UNCONFIGURED，不调用 configure()；
+- 2.1、hardware_components_initial_state.inactive：调用resource_manager_->set_component_state(xx, INACTIVE)，内部执行configure_hardware()，触发 on_configure()，硬件进入 INACTIVE；
+- 2.2、configure_components_on_start（已废弃）：同上。需要注意的是，如果该项指定了，则2.1指定的组件不走该流程；
+- 3.1、除上述未指定的剩余插件：调用resource_manager_->set_component_state(xx, ACTIVE)，内部先执行configure_hardware（触发on_configure())，再执行activate_hardware（触发 on_activate(）)，直接进入 ACTIVE；
+- 3.2、activate_components_on_start（已废弃）：同上。需要注意的是，如果该项指定了，则只有该项指定的组件走该流程，而非剩余组件；
+
+
 
 # 二、初始化Service
 
