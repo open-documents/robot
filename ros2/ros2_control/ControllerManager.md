@@ -36,7 +36,7 @@ ControllerManager::init_resource_manager()
 
 ## 1、load_urdf()阶段
 
-load_urdf()阶段完成5件事情：
+load_urdf()阿阶段完成5件事情：
 
 ### 1）URDF解析
 
