@@ -199,6 +199,12 @@ configure_hardware()内部做下面件事情：
 
 
 # 二、初始化Service
+初始化完ResourceManager后，接下来ControllerManager::init_services()来初始化各类Service供外部调用，如下：
+
+| Service名称 |  | Service功能 |
+| :---: | :---: | :---: |
+| ~/load_controller |  | 供spawner脚本请求，来加载指定的controller |
+|  |  |  |
 
 
 # 附录
