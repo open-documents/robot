@@ -4,9 +4,7 @@
 - 初始化ResourceManager；
 - 初始化各类Service；
 
-```
 
-```
 
 # 一、初始化ResourceManager
 
