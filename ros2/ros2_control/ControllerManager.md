@@ -151,8 +151,6 @@ pluginlib_export_plugin_description_file(
 
 on_init() 完成后，硬件处于 UNCONFIGURED 状态。这意味着接口对象虽已存在于内部存储中，但尚未加入“可用列表”，控制器无法 claim。接口变为可用发生在后续状态转换如下：
 
-
-
 | 状态 | 触发方法 | 接口可用性 |
 | --- | --- | --- |
 | **UNCONFIGURED** | `on_init` | 通信未启动，无接口可用 |
