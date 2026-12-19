@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1192" viewBox="0 0 1600 1192" data-idraw-canvas="1" data-idraw-version="1" data-idraw-fit="20 20 448.02 1172">
+  <defs>
+    <marker id="idraw-arrow-8f94a3-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="strokeWidth" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8f94a3"/>
+    </marker>
+    <marker id="idraw-arrow-start-8f94a3-9" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="strokeWidth" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#8f94a3"/>
+    </marker>
+  </defs>
+  <rect data-idraw-page="1" x="0" y="0" width="1600" height="1192" fill="#ffffff"/>
+  <g data-idraw-layer="edges">
+    <path data-idraw-edge="e1" data-idraw-from-node="n1" data-idraw-from-anchor="free" data-idraw-to-node="n2" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M238,151.5 L238,202.75 L238,254" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+      <text data-idraw-edge-label="e1" data-idraw-label="C++ 对象" x="238" y="207.3" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="238" y="207.3">C++ 对象</tspan></text>
+    <path data-idraw-edge="e2" data-idraw-from-node="n2" data-idraw-from-anchor="free" data-idraw-to-node="n3" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M238,345.5 L238,365.5 L238.01,385.5" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e3" data-idraw-from-node="n3" data-idraw-from-anchor="free" data-idraw-to-node="n4" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M238.01,454.5 L238.01,474.5 L238.01,494.5" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e4" data-idraw-from-node="n4" data-idraw-from-anchor="free" data-idraw-to-node="n5" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M238.01,631 L238.01,682.25 L238.01,733.5" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+      <text data-idraw-edge-label="e4" data-idraw-label="运行时 dlopen 选实现" x="238.01" y="686.8" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="238.01" y="686.8">运行时 dlopen 选实现</tspan></text>
+    <path data-idraw-edge="e5" data-idraw-from-node="n5" data-idraw-from-anchor="free" data-idraw-to-node="n6" data-idraw-to-anchor="free" data-idraw-from-x="0.3527" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-waypoints="212.67,845 136,845" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M212.67,825 L212.67,845 L136,845 L136,865" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e6" data-idraw-from-node="n5" data-idraw-from-anchor="free" data-idraw-to-node="n7" data-idraw-to-anchor="free" data-idraw-from-x="0.6473" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-waypoints="263.34,845 340.01,845" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M263.35,825 L263.34,845 L340.01,845 L340.01,865" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e7" data-idraw-from-node="n6" data-idraw-from-anchor="free" data-idraw-to-node="n8" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M136,934 L136,954 L136,974" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e8" data-idraw-from-node="n7" data-idraw-from-anchor="free" data-idraw-to-node="n9" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.5" data-idraw-to-y="0" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M340.01,934 L340.01,954 L340.01,974" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e9" data-idraw-from-node="n8" data-idraw-from-anchor="free" data-idraw-to-node="n10" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.3553" data-idraw-to-y="0" data-idraw-waypoints="136,1063 216,1063" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M136,1043 L136,1063 L216,1063 L216,1083" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e10" data-idraw-from-node="n9" data-idraw-from-anchor="free" data-idraw-to-node="n10" data-idraw-to-anchor="free" data-idraw-from-x="0.5" data-idraw-from-y="1" data-idraw-to-x="0.6447" data-idraw-to-y="0" data-idraw-waypoints="340.01,1063 260,1063" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M340.01,1043 L340.01,1063 L260,1063 L260,1083" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+  </g>
+  <g data-idraw-layer="nodes">
+    <g data-idraw-node="n1" data-idraw-shape="rect" data-idraw-x="153.79" data-idraw-y="60" data-idraw-w="168.42" data-idraw-h="91.5" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(153.79 60)">
+      <rect x="0" y="0" width="168.42" height="91.5" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="84.21" y="29.95" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="你的节点代码&#10;#include &lt;rclcpp/rclcpp.hpp&gt;"><tspan x="84.21" y="29.95">你的节点代码</tspan><tspan x="84.21" y="49.95">#include</tspan><tspan x="84.21" y="69.95">&lt;rclcpp/rclcpp.hpp&gt;</tspan></text>
+    </g>
+    <g data-idraw-node="n2" data-idraw-shape="rect" data-idraw-x="162" data-idraw-y="254" data-idraw-w="152" data-idraw-h="91.5" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(162 254)">
+      <rect x="0" y="0" width="152" height="91.5" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="76" y="39.95" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="rclcpp&#10;（C++ 客户端库）"><tspan x="76" y="39.95">rclcpp</tspan><tspan x="76" y="59.95">（C++ 客户端库）</tspan></text>
+    </g>
+    <g data-idraw-node="n3" data-idraw-shape="rect" data-idraw-x="163.68" data-idraw-y="385.5" data-idraw-w="148.66" data-idraw-h="69" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(163.68 385.5)">
+      <rect x="0" y="0" width="148.66" height="69" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="74.33" y="28.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="rcl&#10;（C 接口，rcl_*）"><tspan x="74.33" y="28.7">rcl</tspan><tspan x="74.33" y="48.7">（C 接口，rcl_*）</tspan></text>
+    </g>
+    <g data-idraw-node="n4" data-idraw-shape="rect" data-idraw-x="148.31" data-idraw-y="494.5" data-idraw-w="179.39" data-idraw-h="136.5" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(148.31 494.5)">
+      <rect x="0" y="0" width="179.39" height="136.5" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="89.7" y="32.45" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="rmw 抽象接口 ①&#10;（rmw_* 纯 C API，只有声明）&#10;rmw_create_publisher / rmw_publish / ..."><tspan x="89.7" y="32.45">rmw 抽象接口 ①</tspan><tspan x="89.7" y="52.45">（rmw_* 纯 C API，只</tspan><tspan x="89.7" y="72.45">有声明）</tspan><tspan x="89.7" y="92.45">rmw_create_publisher</tspan><tspan x="89.7" y="112.45">/ rmw_publish / ...</tspan></text>
+    </g>
+    <g data-idraw-node="n5" data-idraw-shape="rect" data-idraw-x="152" data-idraw-y="733.5" data-idraw-w="172.02" data-idraw-h="91.5" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(152 733.5)">
+      <rect x="0" y="0" width="172.02" height="91.5" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="86.01" y="39.95" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="rmw_implementation&#10;（动态派发 / 加载器）"><tspan x="86.01" y="39.95">rmw_implementation</tspan><tspan x="86.01" y="59.95">（动态派发 / 加载器）</tspan></text>
+    </g>
+    <g data-idraw-node="n6" data-idraw-shape="rect" data-idraw-x="60" data-idraw-y="865" data-idraw-w="152" data-idraw-h="69" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(60 865)">
+      <rect x="0" y="0" width="152" height="69" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="76" y="28.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="rmw_fastrtps_cpp ②"><tspan x="76" y="28.7">rmw_fastrtps_cpp</tspan><tspan x="76" y="48.7">②</tspan></text>
+    </g>
+    <g data-idraw-node="n7" data-idraw-shape="rect" data-idraw-x="252" data-idraw-y="865" data-idraw-w="176.02" data-idraw-h="69" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(252 865)">
+      <rect x="0" y="0" width="176.02" height="69" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="88.01" y="28.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="rmw_cyclonedds_cpp ②"><tspan x="88.01" y="28.7">rmw_cyclonedds_cpp</tspan><tspan x="88.01" y="48.7">②</tspan></text>
+    </g>
+    <g data-idraw-node="n8" data-idraw-shape="rect" data-idraw-x="63.85" data-idraw-y="974" data-idraw-w="144.3" data-idraw-h="69" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(63.85 974)">
+      <rect x="0" y="0" width="144.3" height="69" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="72.15" y="18.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="Fast DDS ③&#10;（libfastdds.so）"><tspan x="72.15" y="18.7">Fast DDS ③</tspan><tspan x="72.15" y="38.7">（libfastdds.so</tspan><tspan x="72.15" y="58.7">）</tspan></text>
+    </g>
+    <g data-idraw-node="n9" data-idraw-shape="rect" data-idraw-x="271.78" data-idraw-y="974" data-idraw-w="136.45" data-idraw-h="69" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(271.78 974)">
+      <rect x="0" y="0" width="136.45" height="69" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="68.22" y="28.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="Cyclone DDS ③&#10;（libddsc.so）"><tspan x="68.22" y="28.7">Cyclone DDS ③</tspan><tspan x="68.22" y="48.7">（libddsc.so）</tspan></text>
+    </g>
+    <g data-idraw-node="n10" data-idraw-shape="rect" data-idraw-x="162" data-idraw-y="1083" data-idraw-w="152" data-idraw-h="69" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(162 1083)">
+      <rect x="0" y="0" width="152" height="69" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="76" y="28.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="RTPS over UDP / SHM / TCP"><tspan x="76" y="28.7">RTPS over UDP /</tspan><tspan x="76" y="48.7">SHM / TCP</tspan></text>
+    </g>
+  </g>
+</svg>
