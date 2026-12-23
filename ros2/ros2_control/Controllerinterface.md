@@ -2,9 +2,17 @@
 
 ![controller_interface继承体系](../../.assets/controller_interface继承体系.svg) 
 
-# 一、生命周期回调（LifecycleNodeInterface）
+# 一、生命周期
 
 
+```c++
+virtual CallbackReturn on_configure(const State & previous_state);
+virtual CallbackReturn on_activate(const State & previous_state);
+virtual CallbackReturn on_deactivate(const State & previous_state);
+virtual CallbackReturn on_cleanup(const State & previous_state);
+virtual CallbackReturn on_error(const State & previous_state);
+virtual CallbackReturn on_shutdown(const State & previous_state);
+```
 
 # 二、ControllerInterfaceBase && 
 ControllerInterfaceBase包含下面的重要方法：
@@ -13,7 +21,9 @@ ControllerInterfaceBase包含下面的重要方法：
 
 
 
-1、生命周期签名 && 生命周期
+1、init()
+
+![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>) 
 
 
 
