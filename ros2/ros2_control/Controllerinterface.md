@@ -2,6 +2,10 @@
 
 ![controller_interface继承体系](../../.assets/controller_interface继承体系.svg) 
 
+# 
+
+
+
 # ControllerInterfaceBase
 ControllerInterfaceBase包含下面的重要方法：
 
@@ -9,7 +13,7 @@ ControllerInterfaceBase包含下面的重要方法：
 
 
 
-1、生命周期
+1、生命周期签名 && 生命周期
 
 
 
