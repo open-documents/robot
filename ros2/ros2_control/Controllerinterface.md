@@ -5,6 +5,32 @@
 # ControllerInterfaceBase
 ControllerInterfaceBase包含下面的重要方法：
 
+
+
+
+
+1、生命周期
+
+
+
+
+
+```c++
+// private 属性
+std::shared_ptr<rclcpp_lifecycle::LifecycleNode> node_;
+
+```
+
+
+
+2、
+
+```c++
+
+```
+
+
+
 ```
 virtual InterfaceConfiguration command_interface_configuration()                               // 
 virtual InterfaceConfiguration state_interface_configuration()                                 
@@ -16,7 +42,15 @@ void assign_interfaces(
 );
 void release_interfaces()
 
-
+// 生命周期方法
+virtual return_type init(
+  const std::string & controller_name, 
+  const std::string & namespace_ = "",
+  const rclcpp::NodeOptions & node_options = rclcpp::NodeOptions().allow_undeclared_parameters(true).automatically_declare_parameters_from_overrides(true)
+);
+virtual CallbackReturn on_init() = 0
+const rclcpp_lifecycle::State & configure();
+virtual return_type update(const rclcpp::Time & time, const rclcpp::Duration & period) = 0;
 ```
  ControllerInterfaceBase包含下面的重要属性：
  ```
@@ -24,6 +58,5 @@ void release_interfaces()
 std::vector<hardware_interface::LoanedCommandInterface> command_interfaces_;
 std::vector<hardware_interface::LoanedStateInterface> state_interfaces_;
 unsigned int update_rate_ = 0;
-// private 属性
-std::shared_ptr<rclcpp_lifecycle::LifecycleNode> node_;
+
 ```
