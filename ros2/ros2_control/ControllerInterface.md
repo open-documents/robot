@@ -5,6 +5,11 @@
 # 一、生命周期
 
 
+
+
+
+
+
 ```c++
 virtual CallbackReturn on_configure(const State & previous_state);
 virtual CallbackReturn on_activate(const State & previous_state);
