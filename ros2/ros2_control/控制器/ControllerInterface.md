@@ -17,11 +17,17 @@ virtual CallbackReturn on_error(const State & previous_state);
 virtual CallbackReturn on_shutdown(const State & previous_state);
 ```
 
-ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface。其中：
+ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface，同时都包含如下方法：
 
-- 
+```
+  RCLCPP_LIFECYCLE_PUBLIC
+  const State &
+  configure();
+RCLCPP_LIFECYCLE_PUBLIC const State &
+ shutdown();
+```
 
-# 二、ControllerInterfaceBase && 
+# 二、ControllerInterfaceBase
 ControllerInterfaceBase
 
 
