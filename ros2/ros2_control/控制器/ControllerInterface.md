@@ -28,7 +28,7 @@ ControllerInterfaceBase包含下面的重要方法：
 
 1、init()
 
-![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>) 
+![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>){width=1078} 
 
 
 
