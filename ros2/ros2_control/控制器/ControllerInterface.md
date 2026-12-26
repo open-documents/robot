@@ -6,11 +6,7 @@
 
 # 一、生命周期
 
-
-
-
-
-
+LifecycleNodeInterface提供生命周期回调方法，包含如下6个方法：
 
 ```c++
 virtual CallbackReturn on_configure(const State & previous_state);
@@ -21,8 +17,12 @@ virtual CallbackReturn on_error(const State & previous_state);
 virtual CallbackReturn on_shutdown(const State & previous_state);
 ```
 
+ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface。其中：
+
+- 
+
 # 二、ControllerInterfaceBase && 
-ControllerInterfaceBase包含下面的重要方法：
+ControllerInterfaceBase
 
 
 
