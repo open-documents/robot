@@ -19,12 +19,11 @@ virtual CallbackReturn on_shutdown(const State & previous_state);
 
 ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface，来提供生命周期回调。两者区别如下：
 
-- LifecycleNode：ROS提供，非ROS2 Control提供，作为状态机，通过trigger_transition()若干重载方法触发生命周期转换，提供configure()、active()等生命周期变换方法；
+- LifecycleNode：ROS提供，非ROS2 Control提供，作为状态机，通过trigger_transition()若干重载方法触发生命周期转换，提供configure()、active()等生命周期变换方法，内部调用LifecycleNodeInterface接口方法，LifecycleNode对LifecycleNodeInterface的默认实现都是空操作；
 - ControllerInterfaceBase：ROS2 Control提供，虽然也包含configure()、active()等方法，但是更多是ROS2 Control生命周期方法， 而非Node节点生命周期方法；
 
 # 二、ControllerInterfaceBase
-ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基类，提供了ROS2 Control控制器生命周期
-
+ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基类，提供了ROS2 Control控制器生命周期的大体实现，通过模板模式暴露LifecycleNodeInterface接口给子类来完成实际操作。本章介绍ControllerInterfaceBase中init()等ROS2 Control生命周期方法的流程。
 
 
 
