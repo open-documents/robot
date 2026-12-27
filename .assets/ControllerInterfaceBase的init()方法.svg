@@ -41,8 +41,8 @@
       <rect x="0" y="0" width="216.12" height="89.5" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
       <text x="108.06" y="28.95" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="调用 _node 的 register_on_* 方法，将生命周期回调注册到生命周期节点的对应方法"><tspan x="108.06" y="28.95">调用 _node 的 register_on_* 方</tspan><tspan x="108.06" y="48.95">法，将生命周期回调注册到生命</tspan><tspan x="108.06" y="68.95">周期节点的对应方法</tspan></text>
     </g>
-    <g data-idraw-node="n6" data-idraw-shape="text" data-idraw-x="653" data-idraw-y="372.75" data-idraw-w="29" data-idraw-h="40" data-idraw-align="left" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(653 372.75)">
-      <text x="2" y="24.2" text-anchor="start" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="1"><tspan x="2" y="24.2">1</tspan></text>
+    <g data-idraw-node="n6" data-idraw-shape="text" data-idraw-x="158.75" data-idraw-y="392.75" data-idraw-w="29" data-idraw-h="40" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(158.75 392.75)">
+      <text x="14.5" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="1"><tspan x="14.5" y="24.2">1</tspan></text>
     </g>
     <g data-idraw-node="n7" data-idraw-shape="text" data-idraw-x="966" data-idraw-y="466" data-idraw-w="42" data-idraw-h="40" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(966 466)">
       <text x="21" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="2"><tspan x="21" y="24.2">2</tspan></text>
