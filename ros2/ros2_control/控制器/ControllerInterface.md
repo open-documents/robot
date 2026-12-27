@@ -31,13 +31,13 @@ ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基
 
 1、ControllerInterfaceBase中维护LifecycleNode类型属性_node来实现ROS2节点生命周期功能，而非通过继承实现。
 
-2、ControllerInterfaceBase调用LifecycleNode的若干register_on_*（包含register_on_configure()、register_on_active()、register_on_cleanup()、register_on_shutdown()、register_on_showdown()、register_on_error()）方法来覆盖LifecycleNode中的默认空操作实现，从而在节点生命周期变换时，调用用户通过继承ControllerInterfaceBase重写的on_*方法。
+2、ControllerInterfaceBase调用LifecycleNode的若干register_on_*（包含register_on_configure()、register_on_active()、register_on_cleanup()、register_on_shutdown()、register_on_showdown()、register_on_error()）方法来覆盖LifecycleNode中的默认空操作实现。
 
-
+通过上述，后续调用节点_node的configure()等方法时，会调用用户继承ControllerInterfaceBase重写的on_*方法。
 
 ## 2、configure()
 
-![ControllerInterfaceBase的configure方法](../../../.assets/ControllerInterfaceBase的configure方法.svg){width=560} 
+![ControllerInterfaceBase的configure方法](../../../.assets/ControllerInterfaceBase的configure方法.svg){width=482} 
 
 
 
