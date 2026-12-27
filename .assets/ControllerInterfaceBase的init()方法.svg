@@ -45,7 +45,13 @@
       <text x="14.5" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="1"><tspan x="14.5" y="24.2">1</tspan></text>
     </g>
     <g data-idraw-node="n7" data-idraw-shape="text" data-idraw-x="966" data-idraw-y="466" data-idraw-w="42" data-idraw-h="40" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(966 466)">
-      <text x="21" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="2"><tspan x="21" y="24.2">2</tspan></text>
+      <text x="21" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="4"><tspan x="21" y="24.2">4</tspan></text>
+    </g>
+    <g data-idraw-node="n8" data-idraw-shape="text" data-idraw-x="373" data-idraw-y="391" data-idraw-w="80" data-idraw-h="40" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(373 391)">
+      <text x="40" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="2"><tspan x="40" y="24.2">2</tspan></text>
+    </g>
+    <g data-idraw-node="n9" data-idraw-shape="text" data-idraw-x="628" data-idraw-y="390" data-idraw-w="80" data-idraw-h="40" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(628 390)">
+      <text x="40" y="24.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="3"><tspan x="40" y="24.2">3</tspan></text>
     </g>
   </g>
 </svg>

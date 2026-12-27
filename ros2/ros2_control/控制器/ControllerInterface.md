@@ -31,7 +31,7 @@ ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基
 
 1）创建LifecycleNode
 
-ControllerInterfaceBase中维护了一个LifecycleNode属性，该属性负责ROS2生命周期节点基建部分，即状态机，从而与控制器逻辑解耦。下面是ControllerInterfaceBase::init()中实例化LifecycleNode的代码：
+ControllerInterfaceBase中维护了一个LifecycleNode属性，该属性负责ROS2生命周期节点基建部分，即状态机，与控制器逻辑解耦。下面是ControllerInterfaceBase::init()中实例化LifecycleNode的代码：
 
 ```
 node_ = std::make_shared<rclcpp_lifecycle::LifecycleNode>(
@@ -41,9 +41,12 @@ node_ = std::make_shared<rclcpp_lifecycle::LifecycleNode>(
   false                 // enable_communication_interface = false, 禁用LifecycleNode暴露变更状态的各类Service
 );               
 ```
-2）把控制器回调注册到状态机
 
-创建节点后，init() 调用 LifecycleNode::register_on_*，将ControllerInterfaceBase的生命周期回调虚函数绑定到LifecycleNode，来覆盖LifecycleNode中的生命周期回调默认空操作，进而ControllerManager调用LifecycleNode的状态变更代码（如configure），内部会调用用户注册的生命周期回调。注册的回调包含：
+2）声明update_rate节点参数：在节点中声明update_rate参数。
+
+3）调用控制器的 on_init()：最后，会调用控制器的on_init()方法。
+
+4）注册生命周期回调到LifecycleNode：调用LifecycleNode::register_on_*，将ControllerInterfaceBase的生命周期回调虚函数绑定到LifecycleNode，来覆盖LifecycleNode中的默认生命周期空操作回调，进而ControllerManager调用LifecycleNode的状态变更代码，内部会调用用户注册的生命周期回调。注册的回调包含：
 
 ```
 node_->register_on_configure(std::bind(&LifecycleNodeInterface::on_configure, this, _1));
@@ -54,17 +57,19 @@ node_->register_on_shutdown(std::bind(&LifecycleNodeInterface::on_shutdown, this
 node_->register_on_error(std::bind(&LifecycleNodeInterface::on_error, this, _1));
 ```
 
-3）处理 update_rate 参数：获取节点中的update_rate参数，其中会进行整型类型判断，并将其维护到内部的update_rate_属性中。
-4）调用控制器的 on_init()：最后，会调用控制器的on_init()方法。
-
 综上，后续调用节点_node的configure()等方法时，会调用用户继承ControllerInterfaceBase重写的on_*方法。
 
 ## 2、configure()
-![流程图-9](../../../.assets/流程图-9.svg){width=1033} 
+![流程图-9](../../../.assets/流程图-9.svg){width=889} 
 
 
 
 
+调用节点的configure()，因为在init()中已经注册on_configure()生命周期回调到LifecycleNode中，所以会调用用户继承ControllerInterfaceBase重写的on_configure()方法。
+
+
+
+## 3、
 
 ```
 virtual InterfaceConfiguration command_interface_configuration()                               // 
