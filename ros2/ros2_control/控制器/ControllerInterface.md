@@ -25,39 +25,7 @@ ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface，来提�
 # 二、ControllerInterfaceBase
 ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基类，提供了ROS2 Control控制器生命周期的大体实现，通过模板模式暴露LifecycleNodeInterface接口给子类来完成实际操作。本章介绍ControllerInterfaceBase中init()等ROS2 Control生命周期方法的流程。
 
-## 1、init()
 
-![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>){width=1078} 
-
-1）创建LifecycleNode
-
-ControllerInterfaceBase中维护了一个LifecycleNode属性，该属性负责ROS2生命周期节点基建部分，即状态机，与控制器逻辑解耦。下面是ControllerInterfaceBase::init()中实例化LifecycleNode的代码：
-
-```
-node_ = std::make_shared<rclcpp_lifecycle::LifecycleNode>(
-  controller_name,      // 节点名 = 控制器名
-  namespace_,           // 来自 ControllerManager 的命名空间
-  node_options,         // CM 传入的 NodeOptions
-  false                 // enable_communication_interface = false, 禁用LifecycleNode暴露变更状态的各类Service
-);               
-```
-
-2）声明update_rate节点参数：在节点中声明update_rate参数。
-
-3）调用控制器的 on_init()：最后，会调用控制器的on_init()方法。
-
-4）注册生命周期回调到LifecycleNode：调用LifecycleNode::register_on_*，将ControllerInterfaceBase的生命周期回调虚函数绑定到LifecycleNode，来覆盖LifecycleNode中的默认生命周期空操作回调，进而ControllerManager调用LifecycleNode的状态变更代码，内部会调用用户注册的生命周期回调。注册的回调包含：
-
-```
-node_->register_on_configure(std::bind(&LifecycleNodeInterface::on_configure, this, _1));
-node_->register_on_cleanup(std::bind(&LifecycleNodeInterface::on_cleanup, this, _1));
-node_->register_on_activate(std::bind(&LifecycleNodeInterface::on_activate, this, _1));
-node_->register_on_deactivate(std::bind(&LifecycleNodeInterface::on_deactivate, this, _1));
-node_->register_on_shutdown(std::bind(&LifecycleNodeInterface::on_shutdown, this, _1));
-node_->register_on_error(std::bind(&LifecycleNodeInterface::on_error, this, _1));
-```
-
-综上，后续调用节点_node的configure()等方法时，会调用用户继承ControllerInterfaceBase重写的on_*方法。
 
 ## 2、configure()
 ![流程图-9](../../../.assets/流程图-9.svg){width=889} 
