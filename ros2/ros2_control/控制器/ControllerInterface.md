@@ -27,17 +27,42 @@ ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基
 
 ## 1、init()
 
-![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>){width=928} 
+![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>){width=1078} 
 
-1、ControllerInterfaceBase中维护LifecycleNode类型属性_node来实现ROS2节点生命周期功能，而非通过继承实现。
+1）创建LifecycleNode
 
-2、ControllerInterfaceBase调用LifecycleNode的若干register_on_*（包含register_on_configure()、register_on_active()、register_on_cleanup()、register_on_shutdown()、register_on_showdown()、register_on_error()）方法来覆盖LifecycleNode中的默认空操作实现。
+ControllerInterfaceBase中维护了一个LifecycleNode属性，该属性负责ROS2生命周期节点基建部分，即状态机，从而与控制器逻辑解耦。下面是ControllerInterfaceBase::init()中实例化LifecycleNode的代码：
 
-通过上述，后续调用节点_node的configure()等方法时，会调用用户继承ControllerInterfaceBase重写的on_*方法。
+```
+node_ = std::make_shared<rclcpp_lifecycle::LifecycleNode>(
+  controller_name,      // 节点名 = 控制器名
+  namespace_,           // 来自 ControllerManager 的命名空间
+  node_options,         // CM 传入的 NodeOptions
+  false                 // enable_communication_interface = false, 禁用LifecycleNode暴露变更状态的各类Service
+);               
+```
+2）把控制器回调注册到状态机
+
+创建节点后，init() 调用 LifecycleNode::register_on_*，将ControllerInterfaceBase的生命周期回调虚函数绑定到LifecycleNode，来覆盖LifecycleNode中的生命周期回调默认空操作，进而ControllerManager调用LifecycleNode的状态变更代码（如configure），内部会调用用户注册的生命周期回调。注册的回调包含：
+
+```
+node_->register_on_configure(std::bind(&LifecycleNodeInterface::on_configure, this, _1));
+node_->register_on_cleanup(std::bind(&LifecycleNodeInterface::on_cleanup, this, _1));
+node_->register_on_activate(std::bind(&LifecycleNodeInterface::on_activate, this, _1));
+node_->register_on_deactivate(std::bind(&LifecycleNodeInterface::on_deactivate, this, _1));
+node_->register_on_shutdown(std::bind(&LifecycleNodeInterface::on_shutdown, this, _1));
+node_->register_on_error(std::bind(&LifecycleNodeInterface::on_error, this, _1));
+```
+
+3）处理 update_rate 参数：获取节点中的update_rate参数，其中会进行整型类型判断，并将其维护到内部的update_rate_属性中。
+4）调用控制器的 on_init()：最后，会调用控制器的on_init()方法。
+
+综上，后续调用节点_node的configure()等方法时，会调用用户继承ControllerInterfaceBase重写的on_*方法。
 
 ## 2、configure()
+![流程图-9](../../../.assets/流程图-9.svg){width=1033} 
 
-{width=482} 
+
 
 
 
