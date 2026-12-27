@@ -17,7 +17,7 @@ virtual CallbackReturn on_error(const State & previous_state);
 virtual CallbackReturn on_shutdown(const State & previous_state);
 ```
 
-ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface，同时都包含如下方法：
+ControllerInterfaceBase和LifecycleNode都继承LifecycleNodeInterface。
 
 ```
   RCLCPP_LIFECYCLE_PUBLIC
@@ -36,7 +36,7 @@ ControllerInterfaceBase
 
 1、init()
 
-![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>){width=1252} 
+![ControllerInterfaceBase的init()方法](<../../.assets/ControllerInterfaceBase的init()方法.svg>){width=1078} 
 
 其中：
 
