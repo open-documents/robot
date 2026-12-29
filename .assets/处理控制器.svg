@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" data-idraw-canvas="1" data-idraw-version="1" data-idraw-fit="399.6 70.19 675.81 640.63">
+  <defs>
+    <marker id="idraw-arrow-8f94a3-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="strokeWidth" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8f94a3"/>
+    </marker>
+    <marker id="idraw-arrow-start-8f94a3-9" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="strokeWidth" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#8f94a3"/>
+    </marker>
+  </defs>
+  <rect data-idraw-page="1" x="0" y="0" width="1600" height="1000" fill="#ffffff"/>
+  <g data-idraw-layer="edges">
+    <path data-idraw-edge="e1" data-idraw-from-node="n1" data-idraw-from-anchor="s" data-idraw-to-node="n2" data-idraw-to-anchor="n" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M858.15,152.19 L858.15,170.66 L858.14,189.13" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e2" data-idraw-from-node="n2" data-idraw-from-anchor="s" data-idraw-to-node="n3" data-idraw-to-anchor="n" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M858.14,231.13 L858.14,249.25 L858.13,267.36" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e3" data-idraw-from-node="n3" data-idraw-from-anchor="s" data-idraw-to-node="n4" data-idraw-to-anchor="n" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M858.13,356.8 L858.13,421.14 L858.14,485.48" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e4" data-idraw-from-node="n3" data-idraw-from-anchor="w" data-idraw-to-node="n5" data-idraw-to-anchor="n" data-idraw-label-pos="0.75" data-idraw-waypoints="316.05,312.08 316.05,356.8" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M764.21,312.08 L627.21,312.08 L627.21,356.8" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+      <text data-idraw-edge-label="e4" data-idraw-label="没找到" x="627.21" y="316.68" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="627.21" y="316.68">没找到</tspan></text>
+    <path data-idraw-edge="e5" data-idraw-from-node="n4" data-idraw-from-anchor="s" data-idraw-to-node="n6" data-idraw-to-anchor="n" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M858.14,537.8 L858.14,583.31 L745.4,583.31 L745.4,628.82" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+    <path data-idraw-edge="e6" data-idraw-from-node="n5" data-idraw-from-anchor="s" data-idraw-to-node="n6" data-idraw-to-anchor="n" data-idraw-label-pos="0.38" data-idraw-waypoints="627.21,583.31 745.4,583.31" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M627.21,446.24 L627.21,583.31 L745.4,583.31 L745.4,628.82" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+      <text data-idraw-edge-label="e6" data-idraw-label="不是" x="627.21" y="564.39" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="627.21" y="564.39">不是</tspan></text>
+    <path data-idraw-edge="e7" data-idraw-from-node="n5" data-idraw-from-anchor="w" data-idraw-to-node="n7" data-idraw-to-anchor="n" data-idraw-label-pos="0.13" data-idraw-waypoints="499.42,401.52 499.42,757.72" data-idraw-routing="orthogonal" data-idraw-arrow="end" data-idraw-arrow-style="solid" data-idraw-arrow-size="9" d="M533.29,401.52 L499.42,401.52 L499.42,628.82" fill="none" stroke="#8f94a3" stroke-width="1.5" marker-end="url(#idraw-arrow-8f94a3-9)"/>
+      <text data-idraw-edge-label="e7" data-idraw-label="是" x="499.42" y="406.07" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="499.42" y="406.07">是</tspan></text>
+  </g>
+  <g data-idraw-layer="nodes">
+    <g data-idraw-node="n1" data-idraw-shape="rect" data-idraw-x="680.88" data-idraw-y="110.19" data-idraw-w="354.53" data-idraw-h="42" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(680.88 110.19)">
+      <rect x="0" y="0" width="354.53" height="42" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="177.27" y="25.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="遍历 deactivate_controller: deactivate_controllers"><tspan x="177.27" y="25.2">遍历 deactivate_controller: deactivate_controllers</tspan></text>
+    </g>
+    <g data-idraw-node="n2" data-idraw-shape="rect" data-idraw-x="746.86" data-idraw-y="189.13" data-idraw-w="222.56" data-idraw-h="42" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(746.86 189.13)">
+      <rect x="0" y="0" width="222.56" height="42" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="111.28" y="25.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="获取最新控制器列表"><tspan x="111.28" y="25.2">获取最新控制器列表</tspan></text>
+    </g>
+    <g data-idraw-node="n3" data-idraw-shape="diamond" data-idraw-x="764.21" data-idraw-y="267.36" data-idraw-w="187.84" data-idraw-h="89.44" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(764.21 267.36)">
+      <polygon points="93.92,0 187.84,44.72 93.92,89.44 0,44.72" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="93.92" y="38.92" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="在最新控制器列表中找 deactivate_controller?"><tspan x="93.92" y="38.92">在最新控制器列表中找</tspan><tspan x="93.92" y="58.92">deactivate_controller?</tspan></text>
+    </g>
+    <g data-idraw-node="n4" data-idraw-shape="rect" data-idraw-x="746.86" data-idraw-y="485.48" data-idraw-w="222.56" data-idraw-h="52.32" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(746.86 485.48)">
+      <rect x="0" y="0" width="222.56" height="52.32" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="111.28" y="20.36" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="deactivate_request 中添加 deactivate_controller"><tspan x="111.28" y="20.36">deactivate_request 中添加</tspan><tspan x="111.28" y="40.36">deactivate_controller</tspan></text>
+    </g>
+    <g data-idraw-node="n5" data-idraw-shape="diamond" data-idraw-x="533.29" data-idraw-y="356.8" data-idraw-w="187.84" data-idraw-h="89.44" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(533.29 356.8)">
+      <polygon points="93.92,0 187.84,44.72 93.92,89.44 0,44.72" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="93.92" y="48.92" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="strictness == RESTRICT?"><tspan x="93.92" y="48.92">strictness == RESTRICT?</tspan></text>
+    </g>
+    <g data-idraw-node="n6" data-idraw-shape="rect" data-idraw-x="680.88" data-idraw-y="628.82" data-idraw-w="129.03" data-idraw-h="42" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(680.88 628.82)">
+      <rect x="0" y="0" width="129.03" height="42" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="64.52" y="25.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="返回 OK"><tspan x="64.52" y="25.2">返回 OK</tspan></text>
+    </g>
+    <g data-idraw-node="n7" data-idraw-shape="rect" data-idraw-x="439.6" data-idraw-y="628.82" data-idraw-w="119.63" data-idraw-h="42" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(439.6 628.82)">
+      <rect x="0" y="0" width="119.63" height="42" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="59.82" y="25.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="返回 ERROR"><tspan x="59.82" y="25.2">返回 ERROR</tspan></text>
+    </g>
+  </g>
+</svg>
