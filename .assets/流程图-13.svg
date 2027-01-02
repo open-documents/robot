@@ -96,8 +96,8 @@
       <text x="96.92" y="25.2" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="调用switch_params_.reset()"><tspan x="96.92" y="25.2">调用switch_params_.reset()</tspan></text>
     </g>
     <g data-idraw-node="n3" data-idraw-shape="diamond" data-idraw-x="81.75" data-idraw-y="211" data-idraw-w="205.11" data-idraw-h="63" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(81.75 211)">
-      <polygon points="102.56,0 205.11,31.5 102.56,63 0,31.5" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
-      <text x="102.56" y="35.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="依次内部请求为空？"><tspan x="102.56" y="35.7">依次内部请求为空？</tspan></text>
+      <polygon points="102.56,0 205.11,31.5 102.56,63 0,31.5" fill="#455c28" stroke="#8f94a3" stroke-width="1.5"/>
+      <text x="102.56" y="35.7" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" fill="#ececf1" data-idraw-text="内部请求为空？"><tspan x="102.56" y="35.7">内部请求为空？</tspan></text>
     </g>
     <g data-idraw-node="n4" data-idraw-shape="rect" data-idraw-x="-199.93" data-idraw-y="383" data-idraw-w="183.84" data-idraw-h="42" data-idraw-align="center" data-idraw-valign="middle" data-idraw-radius="8" transform="translate(-199.93 383)">
       <rect x="0" y="0" width="183.84" height="42" fill="none" stroke="#8f94a3" stroke-width="1.5"/>
