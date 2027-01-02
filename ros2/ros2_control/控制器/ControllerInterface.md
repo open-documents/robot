@@ -28,7 +28,7 @@ ControllerInterfaceBase是ROS2 Control实时控制框架中控制器部分的基
 
 
 ## 2、configure()
-![流程图-9](../../../.assets/流程图-9.svg){width=889} 
+![流程图-9](../../../.assets/流程图-9.svg){width=765} 
 
 
 
